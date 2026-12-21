@@ -21,7 +21,7 @@ const STAT_GROWTH = {
 };
 
 // EXP 1で上がる量
-const UPGRADES = { defense: 80, speed: 20, crit: 5 };
+const UPGRADES = { defense: 80, speed: 20, crit: 5};
 
 const PLAYER_START = {
   hp: 20000,
