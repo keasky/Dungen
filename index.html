@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101021">
+  <title>ひし形ダンジョン RPG</title>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main>
+      <!-- Title / difficulty selection -->
+      <section id="title-screen" class="screen title-screen">
+        <div class="title-panel pixel-panel">
+          <div class="title-emblem">◆</div>
+          <h1>ひし形ダンジョン</h1>
+          <div class="difficulty-options">
+            <button class="difficulty-card" data-difficulty="small" type="button">
+              <span class="difficulty-name">小</span>
+            </button>
+            <button class="difficulty-card" data-difficulty="medium" type="button">
+              <span class="difficulty-name">中</span>
+            </button>
+            <button class="difficulty-card" data-difficulty="large" type="button">
+              <span class="difficulty-name">大</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main map screen -->
+      <section id="game-screen" class="screen hidden">
+        <div class="game-heading">
+          <div class="run-summary">
+            <button id="top-restart" class="button button-small button-quiet hidden" type="button">もどる</button>
+            <span id="difficulty-label">難易度 小</span>
+            <strong id="floor-label">階層 1 / 9</strong>
+            <span id="room-count-label">討伐 0 / 25</span>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <aside class="player-panel pixel-panel">
+            
+            <div class="player-portrait-row">
+              <div id="player-portrait" class="sprite-box player-portrait" data-emoji="🧑‍🚀">
+                <img class="sprite-img" src="images/player.png" alt="主人公">
+                <span class="sprite-fallback">🧑‍🚀</span>
+              </div>
+              <div class="player-name-block"><strong>冒険者</strong></div>
+            </div>
+            <div class="status-list">
+              <div class="status-row hp-row">
+                <div class="status-label"><span>HP</span><strong id="player-hp-text">20000 / 20000</strong></div>
+                <div class="bar-track"><div id="player-hp-bar" class="bar-fill hp-fill" style="width:100%"></div></div>
+              </div>
+              <div class="status-row"><div class="status-label"><span>攻撃力</span><strong id="player-attack">1200</strong></div></div>
+              <div class="status-row"><div class="status-label"><span>防御力</span><strong id="player-defense">400</strong></div><button class="upgrade-button" data-upgrade="defense" type="button">+</button></div>
+              <div class="status-row"><div class="status-label"><span>スピード</span><strong id="player-speed">200</strong></div><button class="upgrade-button" data-upgrade="speed" type="button">+</button></div>
+              <div class="status-row"><div class="status-label"><span>会心率</span><strong id="player-crit">20%</strong></div><button class="upgrade-button" data-upgrade="crit" type="button">+</button></div>
+            </div>
+            <div class="exp-card"><span>EXP</span><strong id="player-exp">0</strong></div>
+          </aside>
+
+          <section class="map-panel pixel-panel">
+
+            <div id="room-info" class="room-info empty-info"></div>
+
+            <div class="map-toolbar">
+              <div class="zoom-controls"><button id="zoom-out" type="button" aria-label="縮小">−</button><span id="zoom-label">100%</span><button id="zoom-in" type="button" aria-label="拡大">＋</button><button id="zoom-reset" class="zoom-reset" type="button">◎</button></div>
+            </div>
+            <div id="map-viewport" class="map-viewport" aria-label="ダンジョンマップ。マウスホイールで拡大縮小できます">
+              <div id="map-zoom-layer" class="map-zoom-layer">
+                <div id="map-stage" class="map-stage">
+                  <svg id="map-edges" class="map-edges" aria-hidden="true"></svg>
+                  <div id="map-nodes" class="map-nodes"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Battle screen -->
+      <section id="battle-screen" class="screen battle-screen hidden">
+        <div class="battle-heading"><h2 id="battle-floor-title">第1階層</h2></div>
+        <div class="battle-arena pixel-panel">
+          <div class="battle-combatants">
+            <div class="combatant player-combatant">
+              <div class="combatant-caption"><strong>冒険者</strong></div>
+              <div id="battle-player-sprite" class="sprite-box battle-sprite player-battle-sprite" data-emoji="🧑‍🚀"><img class="sprite-img" src="images/player.png" alt="主人公"><span class="sprite-fallback">🧑‍🚀</span></div>
+              <div class="combatant-hp"><div class="combatant-hp-label"><span>HP</span><strong id="battle-player-hp">20000 / 20000</strong></div><div class="bar-track"><div id="battle-player-hp-bar" class="bar-fill hp-fill" style="width:100%"></div></div></div>
+              <div class="attack-gauge"><div class="gauge-track"><div id="player-gauge" class="gauge-fill player-gauge-fill"></div></div></div>
+            </div>
+            <div class="versus-mark">VS</div>
+            <div class="combatant enemy-combatant">
+              <div class="combatant-caption"><span id="battle-enemy-rank">MONSTER</span><strong id="battle-enemy-name">ゴボリン</strong></div>
+              <div id="battle-enemy-sprite" class="sprite-box battle-sprite enemy-battle-sprite" data-emoji="👺"><img class="sprite-img" src="images/goblin.png" alt="モンスター"><span class="sprite-fallback">👺</span></div>
+              <div class="combatant-hp"><div class="combatant-hp-label"><span>HP</span><strong id="battle-enemy-hp">100 / 100</strong></div><div class="bar-track"><div id="battle-enemy-hp-bar" class="bar-fill enemy-hp-fill" style="width:100%"></div></div></div>
+              <div class="attack-gauge"><div class="gauge-track"><div id="enemy-gauge" class="gauge-fill enemy-gauge-fill"></div></div></div>
+            </div>
+          </div>
+          <div id="battle-result-panel" class="battle-result-panel hidden"></div>
+        </div>
+        <div class="battle-log-panel pixel-panel"><div id="battle-log" class="battle-log"><p>戦闘開始！</p></div></div>
+      </section>
+
+      <!-- Result screen -->
+      <section id="result-screen" class="screen result-screen hidden">
+        <div class="result-panel pixel-panel">
+          <div id="result-icon" class="result-icon">✦</div>
+          <h2 id="result-title">GAME OVER</h2>
+          <div class="result-score"><strong id="result-score-value">1F</strong></div>
+          <div id="result-details" class="result-details"></div>
+          <button id="result-restart" class="button button-primary" type="button">もういちど</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
